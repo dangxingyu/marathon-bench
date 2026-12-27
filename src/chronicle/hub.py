@@ -18,7 +18,8 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-DATA_REPO = "xingyudang/chronicle-v4"
+DATA_REPO = "xingyudang/chronicle"
+DATA_REVISION = "v4"  # tag of the Chronicle version used by Marathon v1
 PARENT_REPO = "xingyudang/marathon-v1-nano-parents"
 
 TRACKS = {
@@ -61,11 +62,11 @@ def _fetch(url: str, dst: Path, expect: str) -> Path:
 
 
 def download_track(track: str, dest: str | Path = "data") -> Path:
-    """Fetch and unpack one Chronicle v4 track; returns the track directory."""
+    """Fetch and unpack one Chronicle track (version DATA_REVISION); returns the track directory."""
     out = Path(dest) / track
     if (out / "manifest.json").exists():
         return out
-    tar = _fetch(f"https://huggingface.co/datasets/{DATA_REPO}/resolve/main/{track}.tar",
+    tar = _fetch(f"https://huggingface.co/datasets/{DATA_REPO}/resolve/{DATA_REVISION}/{track}.tar",
                  Path(dest) / f"{track}.tar", TRACKS[track])
     out.mkdir(parents=True, exist_ok=True)
     with tarfile.open(tar) as t:
@@ -76,7 +77,7 @@ def download_track(track: str, dest: str | Path = "data") -> Path:
 
 def download_tokenizer(dest: str | Path = "data") -> Path:
     """Fetch the causal BPE (load with chronicle.build.tokenizer.CausalBPETokenizer.load)."""
-    return _fetch(f"https://huggingface.co/datasets/{DATA_REPO}/resolve/main/tokenizer.json", Path(dest) / "tokenizer.json", TOKENIZER)
+    return _fetch(f"https://huggingface.co/datasets/{DATA_REPO}/resolve/{DATA_REVISION}/tokenizer.json", Path(dest) / "tokenizer.json", TOKENIZER)
 
 
 def download_parent(track: str, seed: int, dest: str | Path = "parents") -> Path:

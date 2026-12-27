@@ -4,7 +4,7 @@ Chronicle is the data behind Marathon: dated public text, ordered by the time
 it became public, packed into weekly and daily periods. Version 4 is the
 version used by Marathon v1.
 
-Download: Hugging Face dataset `xingyudang/chronicle-v4` (`weekly.tar`,
+Download: Hugging Face dataset `xingyudang/chronicle`, tag `v4` (`weekly.tar`,
 `daily.tar`, `tokenizer.json`), or `python -m chronicle.hub track weekly data/`,
 which checks the SHA-256 recorded in `src/chronicle/hub.py`.
 
