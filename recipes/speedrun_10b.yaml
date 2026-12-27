@@ -1,0 +1,206 @@
+name: speedrun-10b
+description: Reproducible 10B-token Chronological Chronicle (1980-2026) for Continual Learning Speedruns
+total_token_budget: 10b
+workers: 6
+eval_ratio: 0.10
+quality_preset: high
+redact_pii: true
+enable_near_dedup: true
+enable_paragraph_dedup: true
+enable_domain_balance: true
+
+sources:
+  # --- 1980-2026 Base & Full-Span High-Signal Sources ---
+  - connector: hf_common_corpus
+    start_year: 1980
+    end_year: 2026
+    per_year: 20000
+    max_tokens_per_year: 80000000
+
+  - connector: pmc_fulltext
+    start_year: 1980
+    end_year: 2026
+    per_year: 500
+    max_tokens_per_year: 25000000
+
+  - connector: openalex
+    start_year: 1980
+    end_year: 2026
+    per_year: 5000
+    max_tokens_per_year: 15000000
+
+  - connector: caselaw
+    start_year: 1980
+    end_year: 2020
+    per_year: 300
+    max_tokens_per_year: 20000000
+
+  - connector: hansard
+    start_year: 1980
+    end_year: 2026
+    per_year: 400
+    max_tokens_per_year: 20000000
+
+  - connector: fomc
+    start_year: 1980
+    end_year: 2026
+    per_year: 40
+
+  - connector: worldbank
+    start_year: 1980
+    end_year: 2026
+    per_year: 500
+
+  - connector: rfc
+    start_year: 1980
+    end_year: 2026
+    per_year: 250
+
+  - connector: ia_usenet
+    start_year: 1980
+    end_year: 2005
+    per_year: 500
+
+  # --- 1991-2026 Science, Policy, Finance, Early Web ---
+  - connector: arxiv
+    start_year: 1991
+    end_year: 2026
+    per_year: 1000
+
+  - connector: federal_register
+    start_year: 1994
+    end_year: 2026
+    per_year: 1000
+
+  - connector: sec_edgar
+    start_year: 1994
+    end_year: 2026
+    per_year: 200
+
+  - connector: wayback
+    start_year: 1996
+    end_year: 2012
+    per_year: 2000
+
+  - connector: wikipedia
+    start_year: 2001
+    end_year: 2026
+    per_year: 500
+
+  - connector: wikinews
+    start_year: 2004
+    end_year: 2026
+    per_year: 300
+
+  - connector: hackernews
+    start_year: 2006
+    end_year: 2026
+    per_year: 1000
+
+  # --- 2008-2026 Modern Web, News & Code Bulk ---
+  - connector: commoncrawl
+    start_year: 2008
+    end_year: 2012
+    per_year: 10000
+    max_tokens_per_year: 120000000
+
+  - connector: hf_fineweb_edu
+    start_year: 2013
+    end_year: 2026
+    per_year: 30000
+    max_tokens_per_year: 180000000
+
+  - connector: cc_news
+    start_year: 2016
+    end_year: 2026
+    per_year: 5000
+    max_tokens_per_year: 40000000
+
+  - connector: stackexchange
+    start_year: 2008
+    end_year: 2026
+    per_year: 1000
+
+  - connector: github
+    start_year: 2008
+    end_year: 2026
+    per_year: 200
+
+  - connector: reddit
+    start_year: 2005
+    end_year: 2026
+    per_year: 2000
+
+  - connector: lore_lkml
+    start_year: 1995
+    end_year: 2026
+    per_year: 500
+
+  - connector: nvd_cve
+    start_year: 1988
+    end_year: 2026
+    per_year: 500
+
+  - connector: nasa_ntrs
+    start_year: 1980
+    end_year: 2026
+    per_year: 400
+
+  - connector: uk_legislation
+    start_year: 1980
+    end_year: 2026
+    per_year: 100
+
+  - connector: hf_common_pile
+    start_year: 1980
+    end_year: 2026
+    per_year: 15000
+    max_tokens_per_year: 60000000
+
+  # --- v0.5 High-Signal Historical Verticals, Forecasting & Bulk Archives ---
+  - connector: alfred_macro
+    start_year: 1980
+    end_year: 2026
+    per_year: 24
+
+  - connector: tidbits
+    start_year: 1990
+    end_year: 2026
+    per_year: 100
+
+  - connector: ecb_speeches
+    start_year: 1997
+    end_year: 2026
+    per_year: 50
+
+  - connector: sep_archive
+    start_year: 1998
+    end_year: 2026
+    per_year: 80
+
+  - connector: python_peps
+    start_year: 2000
+    end_year: 2026
+    per_year: 40
+
+  - connector: gh_archive
+    start_year: 2011
+    end_year: 2026
+    per_year: 2000
+    max_tokens_per_year: 20000000
+
+  - connector: biorxiv
+    start_year: 2013
+    end_year: 2026
+    per_year: 500
+
+  - connector: hf_openwebmath
+    start_year: 2013
+    end_year: 2023
+    per_year: 10000
+    max_tokens_per_year: 40000000
+
+  - connector: polymarket
+    start_year: 2020
+    end_year: 2026
+    per_year: 500

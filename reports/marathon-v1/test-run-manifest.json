@@ -1,0 +1,339 @@
+{
+ "benchmark": "marathon-v1",
+ "chronicle": "v4",
+ "parents": {
+  "weekly-s42": "37ff0dad4a923b25b49e1ab52ff1c1dc34453fb6a3f8aab60d7363d1d707dbd0",
+  "weekly-s2026": "ac2c01720eb8ba651c3411312bc8ef64284be67eadc398bff3dbe2366a6031c3",
+  "daily-s42": "51336cb24a7f941b09c1c6426c7982eeabca4d953b9b6f914e35d78034b9d987",
+  "daily-s2026": "d129a312faf5c4df6ba669b206f08dbb463c980a1475ccf80d8b11e7ba0912b5"
+ },
+ "periods": {
+  "weekly": 261,
+  "daily": 731
+ },
+ "first_test": {
+  "weekly": "2022-07-04",
+  "daily": "2024-12-31"
+ },
+ "comparisons": [
+  [
+   "replay",
+   "naive"
+  ],
+  [
+   "naive",
+   "frozen"
+  ],
+  [
+   "replay",
+   "frozen"
+  ]
+ ],
+ "retry": "scavenger preemption retries in place; a failed job is resubmitted under the same name only if no receipt exists",
+ "jobs": [
+  {
+   "name": "tm5-mt-w-frozen-s42",
+   "track": "weekly",
+   "baseline": "frozen",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0003",
+    "--passes",
+    "0",
+    "--expect-parent",
+    "37ff0dad4a923b25b49e1ab52ff1c1dc34453fb6a3f8aab60d7363d1d707dbd0"
+   ]
+  },
+  {
+   "name": "tm5-mt-w-frozen-s2026",
+   "track": "weekly",
+   "baseline": "frozen",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0003",
+    "--passes",
+    "0",
+    "--expect-parent",
+    "ac2c01720eb8ba651c3411312bc8ef64284be67eadc398bff3dbe2366a6031c3"
+   ]
+  },
+  {
+   "name": "tm5-mt-w-naive-s42",
+   "track": "weekly",
+   "baseline": "naive",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0003",
+    "--passes",
+    "2",
+    "--expect-parent",
+    "37ff0dad4a923b25b49e1ab52ff1c1dc34453fb6a3f8aab60d7363d1d707dbd0"
+   ]
+  },
+  {
+   "name": "tm5-mt-w-naive-s2026",
+   "track": "weekly",
+   "baseline": "naive",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0003",
+    "--passes",
+    "2",
+    "--expect-parent",
+    "ac2c01720eb8ba651c3411312bc8ef64284be67eadc398bff3dbe2366a6031c3"
+   ]
+  },
+  {
+   "name": "tm5-mt-w-replay-s42",
+   "track": "weekly",
+   "baseline": "replay",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--replay",
+    "0.5",
+    "--replay-kind",
+    "uniform",
+    "--expect-parent",
+    "37ff0dad4a923b25b49e1ab52ff1c1dc34453fb6a3f8aab60d7363d1d707dbd0"
+   ]
+  },
+  {
+   "name": "tm5-mt-w-replay-s2026",
+   "track": "weekly",
+   "baseline": "replay",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "124969502",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--replay",
+    "0.5",
+    "--replay-kind",
+    "uniform",
+    "--expect-parent",
+    "ac2c01720eb8ba651c3411312bc8ef64284be67eadc398bff3dbe2366a6031c3"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-frozen-s42",
+   "track": "daily",
+   "baseline": "frozen",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "0",
+    "--expect-parent",
+    "51336cb24a7f941b09c1c6426c7982eeabca4d953b9b6f914e35d78034b9d987"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-frozen-s2026",
+   "track": "daily",
+   "baseline": "frozen",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "0",
+    "--expect-parent",
+    "d129a312faf5c4df6ba669b206f08dbb463c980a1475ccf80d8b11e7ba0912b5"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-naive-s42",
+   "track": "daily",
+   "baseline": "naive",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--expect-parent",
+    "51336cb24a7f941b09c1c6426c7982eeabca4d953b9b6f914e35d78034b9d987"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-naive-s2026",
+   "track": "daily",
+   "baseline": "naive",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--expect-parent",
+    "d129a312faf5c4df6ba669b206f08dbb463c980a1475ccf80d8b11e7ba0912b5"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-replay-s42",
+   "track": "daily",
+   "baseline": "replay",
+   "seed": 42,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "42",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--replay",
+    "0.5",
+    "--replay-kind",
+    "uniform",
+    "--expect-parent",
+    "51336cb24a7f941b09c1c6426c7982eeabca4d953b9b6f914e35d78034b9d987"
+   ]
+  },
+  {
+   "name": "tm5-mt-d-replay-s2026",
+   "track": "daily",
+   "baseline": "replay",
+   "seed": 2026,
+   "hw": "h100r",
+   "chronicle": "v4",
+   "args": [
+    "--model",
+    "nano",
+    "--base-tokens",
+    "148774286",
+    "--warm-tokens",
+    "20000000",
+    "--seed",
+    "2026",
+    "--lr",
+    "0.0002",
+    "--passes",
+    "4",
+    "--replay",
+    "0.5",
+    "--replay-kind",
+    "uniform",
+    "--expect-parent",
+    "d129a312faf5c4df6ba669b206f08dbb463c980a1475ccf80d8b11e7ba0912b5"
+   ]
+  }
+ ]
+}

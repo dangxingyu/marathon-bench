@@ -1,0 +1,52 @@
+name: quick-real-sample
+description: Fast 2-minute real-world multi-era Chronicle sample spanning 1985, 1995, 2005, 2015, and 2020
+total_token_budget: mini
+workers: 6
+eval_ratio: 0.20
+quality_preset: standard
+redact_pii: true
+enable_near_dedup: true
+enable_paragraph_dedup: true
+enable_domain_balance: true
+
+sources:
+  - connector: openalex
+    start_year: 1985
+    end_year: 1985
+    per_year: 3
+  - connector: hansard
+    start_year: 1985
+    end_year: 1985
+    per_year: 2
+  - connector: worldbank
+    start_year: 1985
+    end_year: 1985
+    per_year: 3
+  - connector: pmc_fulltext
+    start_year: 1990
+    end_year: 1990
+    per_year: 2
+  - connector: caselaw
+    start_year: 1995
+    end_year: 1995
+    per_year: 2
+  - connector: fomc
+    start_year: 1995
+    end_year: 1995
+    per_year: 2
+  - connector: federal_register
+    start_year: 1995
+    end_year: 1995
+    per_year: 3
+  - connector: hf_fineweb_edu
+    start_year: 2015
+    end_year: 2015
+    per_year: 4
+  - connector: cc_news
+    start_year: 2020
+    end_year: 2020
+    per_year: 3
+  - connector: wikipedia
+    start_year: 2015
+    end_year: 2015
+    per_year: 2

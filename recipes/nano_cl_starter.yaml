@@ -1,0 +1,55 @@
+name: nano-cl-starter
+description: Reproducible 47-year (1980-2026) real-world starter archive for the Nano-CL Speedrun track (~5-10M bytes)
+total_token_budget: mini
+workers: 8
+eval_ratio: 0.20
+redact_pii: true
+enable_near_dedup: true
+enable_domain_balance: true
+
+sources:
+  # Full 1980-2026 multi-disciplinary science & standards & macro
+  - connector: openalex
+    start_year: 1980
+    end_year: 2026
+    per_year: 15
+
+  - connector: rfc
+    start_year: 1980
+    end_year: 2026
+    per_year: 10
+
+  - connector: worldbank
+    start_year: 1980
+    end_year: 2026
+    per_year: 10
+
+  # 1994-2026 policy & finance
+  - connector: federal_register
+    start_year: 1994
+    end_year: 2026
+    per_year: 10
+
+  # 2001-2026 exact Dec 31 Wikipedia historical revisions
+  - connector: wikipedia
+    start_year: 2001
+    end_year: 2026
+    per_year: 4
+
+  # 2006-2026 Hacker News tech discourse
+  - connector: hackernews
+    start_year: 2006
+    end_year: 2026
+    per_year: 15
+
+  # 2013-2026 FineWeb-Edu clean modern web (HTTP Range Parquet)
+  - connector: hf_fineweb_edu
+    start_year: 2013
+    end_year: 2026
+    per_year: 12
+
+  # 2016-2026 Common Crawl News WARC stream
+  - connector: cc_news
+    start_year: 2016
+    end_year: 2026
+    per_year: 6
