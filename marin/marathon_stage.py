@@ -6,8 +6,8 @@ moves bytes (no parsing).
 Per UTC day from 2019-12-30 to 2025-12-31:
   * CC-NEWS: two WARCs: the one whose start is nearest a morning hour (01,
     05 or 09 UTC) and one nearest an afternoon hour (13, 17 or 21 UTC), the
-    hours chosen by a hash of the date. (Six per day was planned; tiger6's
-    connections to CloudFront lose most SYNs, so 12-24 cut it to two.) From each, six 512 KiB byte ranges at evenly
+    hours chosen by a hash of the date. (Six per day was planned; the staging
+    host's connections to CloudFront lost most SYNs, so v4 uses two.) From each, six 512 KiB byte ranges at evenly
     spaced offsets (0, 1/6, ..., 5/6 of the file). Every WARC record is its own
     gzip member, so the map stage decodes the complete records inside each
     range; records are spread over the whole file rather than the crawl's

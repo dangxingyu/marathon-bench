@@ -12,7 +12,7 @@ nats but no bytes.
 
 Context rules:
 
-* `windows` (official, owner decision 12-24): the packed split, preceded by
+* `windows` (official, fixed 12-24): the packed split, preceded by
   one end token, is cut into consecutive windows of `context` targets with no
   carried state; the last window is shorter, so every token is scored.
   Context crosses document boundaries.

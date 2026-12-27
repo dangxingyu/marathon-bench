@@ -45,7 +45,7 @@ Paired block bootstrap (src/marathon/stats.py compare, bar 0.003), dev half:
 
 Weekly (s42 unless noted): parent calibration (cold archive-only vs warm parent, 2 seeds x naive/frozen/freeze-at-52 at lr 1.2e-3); Muon lr {1e-5, 3e-5, 1e-4, 2e-4, 3e-4, 6e-4, 1.2e-3} x 4 passes, {1e-4, 2e-4, 3e-4} x 2 passes, {1e-4, 3e-4} x 1 pass; stream wd 0 at 1.2e-3 and 1e-4; AdamW stream {3e-5, 1e-4, 3e-4} x 4; EMA half-life {1, 4, 13} weeks; replay uniform {25, 50, 75}% and recent {25, 50}% at 1e-4 x 4, uniform {25, 50, 75}% at 2e-4 x 4, 50% at 3e-4 x 4 and 3e-4 x 2; freshness controls at 3e-4 x 2 (lag 1, lag 13, history only, freeze after 52) and history only at 1e-4 x 4; s2026 confirmations of 1e-4 x4, 2e-4 x4, 3e-4 x2, replay 50% at 1e-4 and 2e-4.
 Daily (s42 unless noted): frozen x2 seeds; Muon lr {1e-4, 2e-4, 3e-4, 6e-4} x 4, 3e-4 x 2; replay uniform 50% at {2e-4, 3e-4} x 4, 25% at 2e-4 x 4; s2026 confirmations of naive and replay 50% at 2e-4 x 4.
-The round-5 log (reports/marin1219/round5-plan.md, 12-25 19:24 onward) has every result.
+Every selection run above wrote a receipt; the project's working log (12-25 19:24 onward) records each result and is not part of the public release.
 
 ## Correction, 2026-12-26 02:30 (before any test run)
 
