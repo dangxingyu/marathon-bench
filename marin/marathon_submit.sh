@@ -8,7 +8,7 @@ name=$1 cluster=$2 cpu=$3 memory=$4 disk=$5 timeout=$6
 shift 6
 [[ "$name" == tm5-* ]]
 bundle=$(mktemp -d)
-env -u GH_TOKEN -u GITHUB_TOKEN git archive HEAD .python-version README.md LICENSE uv.lock pyproject.toml src recipes marin 'speedrun/*.py' | tar -x -C "$bundle"
+env -u GH_TOKEN -u GITHUB_TOKEN git archive HEAD .python-version README.md LICENSE uv.lock pyproject.toml src recipes marin train_marathon.py $(git ls-files 'speedrun/*.py') | tar -x -C "$bundle"
 env -u GH_TOKEN -u GITHUB_TOKEN git rev-parse HEAD > "$bundle/revision"
 cd "$bundle"
 iris job run --no-wait -e MARATHON_BUCKET "$MARATHON_BUCKET" -e MARATHON_ROOT "$MARATHON_ROOT" --job-name "$name" --target-cluster "$cluster" \

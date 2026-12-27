@@ -17,7 +17,7 @@ if ((gpus)); then
   gpu=(--gpu "H100x$gpus")
 fi
 bundle=$(mktemp -d)
-env -u GH_TOKEN -u GITHUB_TOKEN git archive HEAD .python-version README.md LICENSE uv.lock pyproject.toml src recipes marin 'speedrun/*.py' | tar -x -C "$bundle"
+env -u GH_TOKEN -u GITHUB_TOKEN git archive HEAD .python-version README.md LICENSE uv.lock pyproject.toml src recipes marin train_marathon.py $(git ls-files 'speedrun/*.py') | tar -x -C "$bundle"
 env -u GH_TOKEN -u GITHUB_TOKEN git rev-parse HEAD > "$bundle/revision"
 python3 - "$name" "$cluster" "$gpus" "$cpu" "$memory" "$disk" "$timeout" > "$bundle/launch.json" <<'PYTHON'
 import json, sys, hashlib
